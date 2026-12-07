@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ee">
+    <title>LaTeX · Pizarrón</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-content">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">∑</span> Pizarrón</div>
+        <nav aria-label="Páginas"><a href="./" aria-current="page">LaTeX</a></nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="intro">
+        <h1>Pizarrón de LaTeX</h1>
+        <p>Escribe fórmulas, comprueba el resultado y guárdalas en tu pizarrón.</p>
+      </div>
+
+      <div class="workspace">
+        <form class="editor panel">
+          <label for="source">Código LaTeX</label>
+          <textarea id="source" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Escribe una fórmula…" aria-describedby="formula-error"></textarea>
+          <div class="examples">
+            <span>Ejemplos</span>
+            <div class="example-buttons" id="examples"></div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="save" type="submit"><span id="save-label">Añadir al pizarrón</span> <span id="save-icon" aria-hidden="true">+</span></button>
+            <button class="secondary" id="cancel" type="button" hidden>Cancelar</button>
+          </div>
+          <p id="status" class="message" role="status"></p>
+        </form>
+
+        <section class="preview panel" aria-labelledby="preview-title">
+          <h2 id="preview-title">Vista previa</h2>
+          <div class="preview-board">
+            <div id="output" class="math"></div>
+            <p id="preview-placeholder">La fórmula aparecerá aquí.</p>
+          </div>
+          <p id="formula-error" class="message error" role="status"></p>
+        </section>
+      </div>
+
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="collection-heading">
+          <h2 id="collection-title">Mis fórmulas</h2>
+          <p>Guardadas en este navegador</p>
+        </div>
+        <p id="empty" class="empty">Las fórmulas que añadas al pizarrón aparecerán aquí.</p>
+        <ul id="formulas" class="formulas"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

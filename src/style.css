@@ -1,0 +1,106 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #202e26;
+  background: #f6f4ee;
+  font-synthesis: none;
+  --muted: #55635a;
+  --line: #d9ded4;
+  --green: #28543f;
+  --paper: #fffefa;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 3px solid #6b927a; outline-offset: 3px; }
+
+.shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-content { display: flex; justify-content: space-between; align-items: center; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 750; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: white;
+  background: var(--green);
+  border-radius: 9px;
+  font: 1.375rem Georgia, serif;
+}
+nav a { display: block; color: var(--green); background: #e7efe6; border-radius: 8px; padding: 8px 14px; font-weight: 650; text-decoration: none; }
+
+.intro { margin-block: clamp(32px, 6vw, 68px) 28px; }
+h1, h2, p { margin: 0; }
+h1 { font: 500 clamp(2.25rem, 6vw, 4.25rem) / 1.05 Georgia, serif; letter-spacing: -.045em; }
+.intro p { color: var(--muted); margin-top: 14px; line-height: 1.6; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 3vw, 24px); }
+.editor label, .preview h2 { font-size: 1rem; font-weight: 700; }
+textarea {
+  display: block;
+  margin-top: 12px;
+  width: 100%;
+  min-height: 124px;
+  resize: vertical;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #f6f7f2;
+  color: inherit;
+  padding: 13px;
+  font: .91rem / 1.7 ui-monospace, monospace;
+}
+textarea[aria-invalid="true"] { border-color: #a53636; }
+.examples { margin-top: 14px; color: var(--muted); font-size: .875rem; }
+.example-buttons, .actions, .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.example-buttons { margin-top: 8px; }
+.example-buttons button, .secondary, .card-actions button {
+  color: var(--green);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-weight: 600;
+}
+.example-buttons button:hover, .secondary:hover, .card-actions button:hover { background: #e7efe6; }
+.actions { margin-top: 18px; }
+.primary { background: var(--green); color: white; border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 650; }
+.primary:hover:not(:disabled) { background: #1c4230; }
+#save-icon { margin-left: 8px; }
+.preview { display: flex; flex-direction: column; }
+.preview-board {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 12px;
+  min-height: 190px;
+  border-radius: 10px;
+  padding: 16px;
+  color: #f6f4e6;
+  background: radial-gradient(circle, #e0ede829 1px, transparent 1.2px) 0 0 / 22px 22px, #203b31;
+  text-align: center;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+}
+#preview-placeholder { font-size: .9375rem; }
+.math { overflow-x: auto; }
+.math .katex-display { margin: .75em 0; }
+.message { color: var(--green); font-size: .875rem; line-height: 1.45; }
+.message:not(:empty) { margin-top: 10px; }
+.error { color: #a53636; }
+
+.collection { margin-block: 36px 48px; }
+.collection-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; margin-bottom: 12px; }
+.collection-heading h2 { font: 500 1.75rem Georgia, serif; }
+.collection-heading p, .empty { color: var(--muted); font-size: .875rem; }
+.empty { border: 1px dashed #b7c2b5; border-radius: 12px; padding: 20px; text-align: center; }
+.formulas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 14px; }
+.formula-card { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 15px; background: var(--paper); }
+.card-actions { margin-top: 10px; justify-content: flex-end; font-size: .875rem; }
+
+@media (max-width: 700px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}
